@@ -17,9 +17,11 @@ class Employee(models.Model):
         Department,
         on_delete=models.SET_NULL,
         null=True,
-        blank=True,
         related_name="employees",
     )
+
+    class Meta:
+        ordering = ["full_name"]
 
     def __str__(self):
         return self.full_name
